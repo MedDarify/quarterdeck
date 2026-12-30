@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: quarterdeck
+  labels: { app: backend, app.kubernetes.io/part-of: quarterdeck }
+spec:
+  replicas: 2
+  # A new pod has to be ready before an old one goes, so nobody notices an update.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend, app.kubernetes.io/part-of: quarterdeck }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: backend
+          image: quarterdeck-backend:dev
+          imagePullPolicy: IfNotPresent # run.sh puts the image into the cluster
+          ports:
+            - { name: http, containerPort: 5200 }
+          envFrom:
+            - configMapRef: { name: settings }
+            - secretRef: { name: secrets }
+          # Until it has reached the database and made its tables.
+          startupProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 2
+            failureThreshold: 60
+          # Can it answer right now? If not, the Service sends nobody here.
+          readinessProbe:
+            httpGet: { path: /api/ready, port: http }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          # Is it alive? If not, Kubernetes starts it again.
+          livenessProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }

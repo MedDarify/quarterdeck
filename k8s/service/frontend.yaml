@@ -1,0 +1,15 @@
+# The only door from outside: port 30360 of the node, which is http://localhost:3600 on this computer.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: quarterdeck
+  labels: { app: frontend, app.kubernetes.io/part-of: quarterdeck }
+spec:
+  type: NodePort
+  selector: { app: frontend }
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      nodePort: 30360

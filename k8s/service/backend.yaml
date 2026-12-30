@@ -1,0 +1,14 @@
+# The front end calls the back end as "backend:5200". The Service shares the calls between the pods that are ready.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: quarterdeck
+  labels: { app: backend, app.kubernetes.io/part-of: quarterdeck }
+spec:
+  type: ClusterIP
+  selector: { app: backend }
+  ports:
+    - name: http
+      port: 5200
+      targetPort: http

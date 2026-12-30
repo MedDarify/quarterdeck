@@ -1,0 +1,39 @@
+# Headlamp, a web page that shows the cluster: deployments, services, pods and their logs. https://headlamp.dev
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: headlamp
+  namespace: quarterdeck
+  labels: { app: headlamp, app.kubernetes.io/part-of: quarterdeck }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: headlamp }
+  template:
+    metadata:
+      labels: { app: headlamp, app.kubernetes.io/part-of: quarterdeck }
+    spec:
+      serviceAccountName: headlamp # see config/headlamp.yaml
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        runAsGroup: 101
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: headlamp
+          image: ghcr.io/headlamp-k8s/headlamp:v0.47.0
+          # Everybody who opens the page looks with the rights of this service account, so there is no sign-in. That is fine
+          # with kind: the account can only look, and only this computer reaches the page. Leave this file out of a shared cluster.
+          args: [-in-cluster, -in-cluster-context-name=quarterdeck, -unsafe-use-service-account-token]
+          ports:
+            - { name: http, containerPort: 4466 }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }

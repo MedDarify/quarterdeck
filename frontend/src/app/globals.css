@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * A calm desk: soft grey, white cards with round corners, black ink and one green. On every view one card is black, and that
+ * is the one to read first. At night it turns green. Orange is only for what needs somebody.
+ */
+:root {
+  --page: #eceeea;
+  --sheet: #ffffff;
+  --well: #eef0ec;
+  --lit: #ffffff;
+  --groove: #e3e6e1;
+  --ink: #121513;
+  --soft: #5c635e;
+  --line: rgb(18 21 19 / 0.1);
+  --hero: #121513;
+  --on-hero: #ffffff;
+  --hero-soft: #9aa39d;
+  --hero-dim: #2c312e;
+  --hero-lit: #00c46f;
+  --main: #00a562;
+  --go: #00804c;
+  --on-go: #ffffff;
+  --tint: #d9f5e5;
+  --tint-ink: #04713f;
+  --warn: #f0532d;
+  --warn-ink: #bf3a17;
+  --warn-soft: #ffe6de;
+  --amber-soft: #fdf0cf;
+  --amber-ink: #7a5200;
+  --shade: 0 1px 2px rgb(18 21 19 / 0.04), 0 12px 32px -18px rgb(18 21 19 / 0.18);
+  --lift: 0 24px 60px -20px rgb(18 21 19 / 0.35);
+  color-scheme: light;
+}
+.dark {
+  --page: #0c0e0d;
+  --sheet: #161918;
+  --well: #222725;
+  --lit: #333a36;
+  --groove: #2c322f;
+  --ink: #f1f4f1;
+  --soft: #98a19b;
+  --line: rgb(241 244 241 / 0.12);
+  --hero: #00a562;
+  --on-hero: #04140b;
+  --hero-soft: #04331d;
+  --hero-dim: #04824d;
+  --hero-lit: #7df5bb;
+  --main: #19cf80;
+  --go: #19cf80;
+  --on-go: #04140b;
+  --tint: #0f3a26;
+  --tint-ink: #6df0b0;
+  --warn: #ff8562;
+  --warn-ink: #ff9c80;
+  --warn-soft: #47221a;
+  --amber-soft: #3a2e10;
+  --amber-ink: #f3cf7c;
+  --shade: none;
+  --lift: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+  color-scheme: dark;
+}
+:root,
+.dark {
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--go);
+  --primary-foreground: var(--on-go);
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: var(--well);
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: var(--warn-ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--main);
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-groove: var(--groove);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-hero-soft: var(--hero-soft);
+  --color-hero-dim: var(--hero-dim);
+  --color-hero-lit: var(--hero-lit);
+  --color-main: var(--main);
+  --color-go: var(--go);
+  --color-on-go: var(--on-go);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --shadow-card: var(--shade);
+  --shadow-lift: var(--lift);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-ink antialiased;
+    font-size: 0.9375rem;
+    letter-spacing: -0.011em;
+    line-height: 1.45;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  strong,
+  b {
+    font-weight: 600;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A sheet of paper has the colours of the day, also at night. */
+.paper {
+  --ink: #121513;
+  --soft: #5c635e;
+  --line: rgb(18 21 19 / 0.14);
+  --well: #eef0ec;
+  --main: #00a562;
+}
+
+/* Day turns into night from the button outwards. The button does the drawing. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Money that is not certain yet is hatched, so it never looks like money in the bank, also without colours. */
+@utility hatch {
+  background: repeating-linear-gradient(-45deg, var(--main) 0 4px, var(--tint) 4px 8px);
+}
+@utility hatch-thin {
+  background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--main), var(--tint) 35%) 0 1.5px, var(--tint) 1.5px 8px);
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* On paper there is only the sheet. */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

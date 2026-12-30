@@ -1,0 +1,14 @@
+# Settings that are no secret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: settings
+  namespace: quarterdeck
+  labels: { app.kubernetes.io/part-of: quarterdeck }
+data:
+  DB_HOST: database # the name of the database's Service
+  DB_NAME: quarterdeck
+  DB_USER: quarterdeck
+  PORT: "5200"
+  RUST_LOG: info
+  COOKIE_SECURE: "false" # "true" as soon as the site is on https

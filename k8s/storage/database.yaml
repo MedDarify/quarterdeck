@@ -1,0 +1,12 @@
+# The disk of the database. It stays when the pod is replaced.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database
+  namespace: quarterdeck
+  labels: { app: database, app.kubernetes.io/part-of: quarterdeck }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
